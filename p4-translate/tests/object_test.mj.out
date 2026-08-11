@@ -1,0 +1,183 @@
+	.data
+	.balign 8
+_t2ef4f38c:
+	.quad object_test.getImpl
+	.quad object_test.incImpl
+	.text
+object_test.getImpl:
+MOVE(
+ TEMP %rax,
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.0,
+    TEMP object_test.getImpl.self),
+   BEQ(
+    TEMP t.0,
+    CONST 0,
+    object_test.getImpl.badPtr, L.1),
+   LABEL L.1,
+   TEMP t.0), 
+  CONST 0, 8, true, false)),
+JUMP(
+ NAME L.0),
+LABEL L.0
+
+
+	.text
+object_test.incImpl:
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.1,
+    TEMP object_test.incImpl.self),
+   BEQ(
+    TEMP t.1,
+    CONST 0,
+    object_test.incImpl.badPtr, L.3),
+   LABEL L.3,
+   TEMP t.1), 
+  CONST 0, 8, true, false),
+ ADD(
+  MEM(
+   ESEQ(
+    MOVE(
+     TEMP t.2,
+     TEMP object_test.incImpl.self),
+    BEQ(
+     TEMP t.2,
+     CONST 0,
+     object_test.incImpl.badPtr, L.4),
+    LABEL L.4,
+    TEMP t.2), 
+   CONST 0, 8, true, false),
+  CONST 1)),
+LABEL L.2
+
+
+	.text
+object_test:
+MOVE(
+ TEMP object_test.11.c,
+ CONST 0),
+MOVE(
+ TEMP object_test.11.c,
+ ESEQ(
+  MOVE(
+   TEMP t.3,
+   CALL(
+    NAME calloc,
+    CONST 0,
+    CONST 1,
+    CONST 16)),
+  MOVE(
+   TEMP t.3,
+   ADD(
+    TEMP t.3,
+    CONST 8)),
+  MOVE(
+   MEM(
+    TEMP t.3, 
+    CONST -8, 8, false, false),
+   NAME _t2ef4f38c),
+  TEMP t.3)),
+EXP(
+ CALL(
+  MEM(
+   MEM(
+    TEMP object_test.11.c, 
+    CONST -8, 8, false, false), 
+   CONST 8, 8, false, false),
+  CONST 0,
+  TEMP object_test.11.c)),
+EXP(
+ CALL(
+  MEM(
+   MEM(
+    TEMP object_test.11.c, 
+    CONST -8, 8, false, false), 
+   CONST 8, 8, false, false),
+  CONST 0,
+  TEMP object_test.11.c)),
+EXP(
+ CALL(
+  MEM(
+   MEM(
+    TEMP object_test.11.c, 
+    CONST -8, 8, false, false), 
+   CONST 8, 8, false, false),
+  CONST 0,
+  TEMP object_test.11.c)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.4,
+    ADD(
+     CALL(
+      MEM(
+       MEM(
+        TEMP object_test.11.c, 
+        CONST -8, 8, false, false), 
+       CONST 0, 8, false, false),
+      CONST 0,
+      TEMP object_test.11.c),
+     CONST 48)),
+   BLT(
+    TEMP t.4,
+    CONST 0,
+    object_test.badSub, L.5),
+   LABEL L.5,
+   BGT(
+    TEMP t.4,
+    CONST 1114111,
+    object_test.badSub, L.6),
+   LABEL L.6,
+   TEMP t.4))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.6,
+    ADD(
+     MEM(
+      ESEQ(
+       MOVE(
+        TEMP t.5,
+        TEMP object_test.11.c),
+       BEQ(
+        TEMP t.5,
+        CONST 0,
+        object_test.badPtr, L.7),
+       LABEL L.7,
+       TEMP t.5), 
+      CONST 0, 8, true, false),
+     CONST 48)),
+   BLT(
+    TEMP t.6,
+    CONST 0,
+    object_test.badSub, L.8),
+   LABEL L.8,
+   BGT(
+    TEMP t.6,
+    CONST 1114111,
+    object_test.badSub, L.9),
+   LABEL L.9,
+   TEMP t.6))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

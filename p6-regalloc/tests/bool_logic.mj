@@ -1,0 +1,29 @@
+proc putchar(c: int): int;
+
+var counter: int = 0;
+
+proc bump(): bool {
+    counter = counter + 1;
+    return true;
+}
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+{
+    // false && X — X must NOT be evaluated (short-circuit).
+    if false && bump() then putchar(33);
+    // true || X — X must NOT be evaluated.
+    if true || bump() then putchar(89);
+    putchar(10);
+    print_int(counter); putchar(10);     // 0
+
+    // true && X — X IS evaluated.
+    if true && bump() then putchar(89);
+    // false || X — X IS evaluated.
+    if false || bump() then putchar(89);
+    putchar(10);
+    print_int(counter); putchar(10);     // 2
+}

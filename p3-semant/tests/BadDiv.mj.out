@@ -1,0 +1,5 @@
+BEGIN BadDiv
+BEGIN BadDiv.0
+BadDiv.0.v:int
+END BadDiv.0
+END BadDiv

@@ -1,0 +1,30 @@
+proc putchar(c: char);
+
+{
+  var count: int;
+
+  proc bump(): bool {
+    count = count + 1;
+    return 1 == 1;
+  }
+
+  (* AND: false lhs => rhs not evaluated *)
+  count = 0;
+  if 1 == 2 && bump() then putchar('X');
+  if count == 0 then { putchar('A'); putchar('\n'); }
+
+  (* AND: true lhs => rhs evaluated *)
+  count = 0;
+  if 1 == 1 && bump() then { putchar('B'); putchar('\n'); }
+  if count == 1 then { putchar('C'); putchar('\n'); }
+
+  (* OR: true lhs => rhs not evaluated *)
+  count = 0;
+  if 1 == 1 || bump() then { putchar('D'); putchar('\n'); }
+  if count == 0 then { putchar('E'); putchar('\n'); }
+
+  (* OR: false lhs => rhs evaluated *)
+  count = 0;
+  if 1 == 2 || bump() then { putchar('F'); putchar('\n'); }
+  if count == 1 then { putchar('G'); putchar('\n'); }
+}

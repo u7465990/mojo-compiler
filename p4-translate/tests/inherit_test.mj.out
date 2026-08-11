@@ -1,0 +1,346 @@
+	.data
+	.balign 8
+_tbbcd2dd1:
+	.quad inherit_test.baseGetX
+	.quad inherit_test.baseTag
+	.data
+	.balign 8
+_t48c4ff74:
+	.quad inherit_test.baseGetX
+	.quad inherit_test.baseTag
+	.quad inherit_test.derivedGetX
+	.quad inherit_test.derivedGetY
+	.text
+inherit_test.baseGetX:
+MOVE(
+ TEMP %rax,
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.0,
+    TEMP inherit_test.baseGetX.self),
+   BEQ(
+    TEMP t.0,
+    CONST 0,
+    inherit_test.baseGetX.badPtr, L.1),
+   LABEL L.1,
+   TEMP t.0), 
+  CONST 0, 8, true, false)),
+JUMP(
+ NAME L.0),
+LABEL L.0
+
+
+	.text
+inherit_test.baseTag:
+MOVE(
+ TEMP %rax,
+ CONST 7),
+JUMP(
+ NAME L.2),
+LABEL L.2
+
+
+	.text
+inherit_test.derivedGetX:
+MOVE(
+ TEMP %rax,
+ ADD(
+  MEM(
+   ESEQ(
+    MOVE(
+     TEMP t.1,
+     TEMP inherit_test.derivedGetX.self),
+    BEQ(
+     TEMP t.1,
+     CONST 0,
+     inherit_test.derivedGetX.badPtr, L.4),
+    LABEL L.4,
+    TEMP t.1), 
+   CONST 0, 8, true, false),
+  CONST 10)),
+JUMP(
+ NAME L.3),
+LABEL L.3
+
+
+	.text
+inherit_test.derivedGetY:
+MOVE(
+ TEMP %rax,
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.2,
+    TEMP inherit_test.derivedGetY.self),
+   BEQ(
+    TEMP t.2,
+    CONST 0,
+    inherit_test.derivedGetY.badPtr, L.6),
+   LABEL L.6,
+   TEMP t.2), 
+  CONST 8, 8, true, false)),
+JUMP(
+ NAME L.5),
+LABEL L.5
+
+
+	.text
+inherit_test:
+MOVE(
+ TEMP inherit_test.19.b,
+ CONST 0),
+MOVE(
+ TEMP inherit_test.19.d,
+ CONST 0),
+MOVE(
+ TEMP inherit_test.19.b,
+ ESEQ(
+  MOVE(
+   TEMP t.3,
+   CALL(
+    NAME calloc,
+    CONST 0,
+    CONST 1,
+    CONST 16)),
+  MOVE(
+   TEMP t.3,
+   ADD(
+    TEMP t.3,
+    CONST 8)),
+  MOVE(
+   MEM(
+    TEMP t.3, 
+    CONST -8, 8, false, false),
+   NAME _tbbcd2dd1),
+  TEMP t.3)),
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.4,
+    TEMP inherit_test.19.b),
+   BEQ(
+    TEMP t.4,
+    CONST 0,
+    inherit_test.badPtr, L.7),
+   LABEL L.7,
+   TEMP t.4), 
+  CONST 0, 8, true, false),
+ CONST 3),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.5,
+    ADD(
+     CALL(
+      MEM(
+       MEM(
+        TEMP inherit_test.19.b, 
+        CONST -8, 8, false, false), 
+       CONST 0, 8, false, false),
+      CONST 0,
+      TEMP inherit_test.19.b),
+     CONST 48)),
+   BLT(
+    TEMP t.5,
+    CONST 0,
+    inherit_test.badSub, L.8),
+   LABEL L.8,
+   BGT(
+    TEMP t.5,
+    CONST 1114111,
+    inherit_test.badSub, L.9),
+   LABEL L.9,
+   TEMP t.5))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.6,
+    ADD(
+     CALL(
+      MEM(
+       MEM(
+        TEMP inherit_test.19.b, 
+        CONST -8, 8, false, false), 
+       CONST 8, 8, false, false),
+      CONST 0,
+      TEMP inherit_test.19.b),
+     CONST 48)),
+   BLT(
+    TEMP t.6,
+    CONST 0,
+    inherit_test.badSub, L.10),
+   LABEL L.10,
+   BGT(
+    TEMP t.6,
+    CONST 1114111,
+    inherit_test.badSub, L.11),
+   LABEL L.11,
+   TEMP t.6))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP inherit_test.19.d,
+ ESEQ(
+  MOVE(
+   TEMP t.7,
+   CALL(
+    NAME calloc,
+    CONST 0,
+    CONST 1,
+    CONST 24)),
+  MOVE(
+   TEMP t.7,
+   ADD(
+    TEMP t.7,
+    CONST 8)),
+  MOVE(
+   MEM(
+    TEMP t.7, 
+    CONST -8, 8, false, false),
+   NAME _t48c4ff74),
+  TEMP t.7)),
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.8,
+    TEMP inherit_test.19.d),
+   BEQ(
+    TEMP t.8,
+    CONST 0,
+    inherit_test.badPtr, L.12),
+   LABEL L.12,
+   TEMP t.8), 
+  CONST 0, 8, true, false),
+ CONST 2),
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.9,
+    TEMP inherit_test.19.d),
+   BEQ(
+    TEMP t.9,
+    CONST 0,
+    inherit_test.badPtr, L.13),
+   LABEL L.13,
+   TEMP t.9), 
+  CONST 8, 8, true, false),
+ CONST 5),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.10,
+    ADD(
+     CALL(
+      MEM(
+       MEM(
+        TEMP inherit_test.19.d, 
+        CONST -8, 8, false, false), 
+       CONST 16, 8, false, false),
+      CONST 0,
+      TEMP inherit_test.19.d),
+     CONST 48)),
+   BLT(
+    TEMP t.10,
+    CONST 0,
+    inherit_test.badSub, L.14),
+   LABEL L.14,
+   BGT(
+    TEMP t.10,
+    CONST 1114111,
+    inherit_test.badSub, L.15),
+   LABEL L.15,
+   TEMP t.10))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.11,
+    ADD(
+     CALL(
+      MEM(
+       MEM(
+        TEMP inherit_test.19.d, 
+        CONST -8, 8, false, false), 
+       CONST 24, 8, false, false),
+      CONST 0,
+      TEMP inherit_test.19.d),
+     CONST 48)),
+   BLT(
+    TEMP t.11,
+    CONST 0,
+    inherit_test.badSub, L.16),
+   LABEL L.16,
+   BGT(
+    TEMP t.11,
+    CONST 1114111,
+    inherit_test.badSub, L.17),
+   LABEL L.17,
+   TEMP t.11))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.12,
+    ADD(
+     CALL(
+      MEM(
+       MEM(
+        TEMP inherit_test.19.d, 
+        CONST -8, 8, false, false), 
+       CONST 8, 8, false, false),
+      CONST 0,
+      TEMP inherit_test.19.d),
+     CONST 48)),
+   BLT(
+    TEMP t.12,
+    CONST 0,
+    inherit_test.badSub, L.18),
+   LABEL L.18,
+   BGT(
+    TEMP t.12,
+    CONST 1114111,
+    inherit_test.badSub, L.19),
+   LABEL L.19,
+   TEMP t.12))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

@@ -1,0 +1,11 @@
+BEGIN DefaultNestedProcedure
+BEGIN DefaultNestedProcedure.0
+DefaultNestedProcedure.0.T=Root object {
+0: bar:()=DefaultNestedProcedure.0.Bar:(VALUE t:T)
+}
+DefaultNestedProcedure.0.Bar:(VALUE t:T)
+BEGIN DefaultNestedProcedure.0.Bar
+DefaultNestedProcedure.0.Bar.t:T
+END DefaultNestedProcedure.0.Bar
+END DefaultNestedProcedure.0
+END DefaultNestedProcedure

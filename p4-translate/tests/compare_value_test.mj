@@ -1,0 +1,15 @@
+proc putchar(c: char);
+{
+  var x: int;
+  var b: bool;
+  x = 5;
+  b = x > 3;
+  if b then putchar('A');
+  putchar('\n');
+  b = x < 3;
+  if b then putchar('Y'); else putchar('B');
+  putchar('\n');
+  b = x == 5;
+  if b then putchar('C');
+  putchar('\n');
+}

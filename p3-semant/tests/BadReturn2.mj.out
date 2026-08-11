@@ -1,0 +1,5 @@
+BEGIN BadReturn2
+BadReturn2.foo:():int
+BEGIN BadReturn2.foo
+END BadReturn2.foo
+END BadReturn2

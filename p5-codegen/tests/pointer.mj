@@ -1,0 +1,24 @@
+proc putchar(c: int): int;
+
+type intref = ^int;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+{
+    var p: intref;
+    var q: intref;
+    p = New(intref);
+    q = New(intref);
+    p^ = 42;
+    q^ = p^ + 1;     // load through p, store through q
+    print_int(p^); putchar(32);   // 42
+    print_int(q^); putchar(10);   // 43
+
+    // Aliasing: assign p to q, then mutate through one and read through the other.
+    q = p;
+    q^ = 99;
+    print_int(p^); putchar(10);   // 99
+}

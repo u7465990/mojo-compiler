@@ -1,0 +1,30 @@
+BEGIN QueensStaticOpen
+QueensStaticOpen.putchar:(VALUE i:int):int
+QueensStaticOpen.N:int=8
+QueensStaticOpen.row:ref []int
+QueensStaticOpen.col:ref []int
+QueensStaticOpen.diag1:ref []int
+QueensStaticOpen.diag2:ref []int
+QueensStaticOpen.Solve:(VALUE c:int)
+QueensStaticOpen.Print:()
+BEGIN QueensStaticOpen.Solve
+QueensStaticOpen.Solve.c:int
+BEGIN QueensStaticOpen.Solve.0
+END QueensStaticOpen.Solve.0
+BEGIN QueensStaticOpen.Solve.1
+BEGIN QueensStaticOpen.Solve.1.0
+QueensStaticOpen.Solve.1.0.r:int
+END QueensStaticOpen.Solve.1.0
+END QueensStaticOpen.Solve.1
+END QueensStaticOpen.Solve
+BEGIN QueensStaticOpen.Print
+BEGIN QueensStaticOpen.Print.0
+QueensStaticOpen.Print.0.i:int
+BEGIN QueensStaticOpen.Print.0.0
+QueensStaticOpen.Print.0.0.j:int
+END QueensStaticOpen.Print.0.0
+END QueensStaticOpen.Print.0
+END QueensStaticOpen.Print
+BEGIN QueensStaticOpen.5
+END QueensStaticOpen.5
+END QueensStaticOpen

@@ -1,0 +1,11 @@
+proc putchar(c: char);
+
+{
+  var x: int;
+  var p: ^ int;
+  x = 0;
+  p = Loophole(&x, ^ int);
+  p^ = 5;
+  putchar(Val(x + 48, char));
+  putchar('\n');
+}

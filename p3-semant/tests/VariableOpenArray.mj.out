@@ -1,0 +1,3 @@
+BEGIN VariableOpenArray
+VariableOpenArray.v:[]int
+END VariableOpenArray

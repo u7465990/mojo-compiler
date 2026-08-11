@@ -1,0 +1,18 @@
+# 构建产物
+bin/
+build/
+output/
+*.class
+*.out.diff
+
+# ANTLR 生成物
+**/lib/mojo/
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+
+# 日志
+*.log

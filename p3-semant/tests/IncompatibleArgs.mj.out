@@ -1,0 +1,6 @@
+BEGIN IncompatibleArgs
+IncompatibleArgs.foo:(VALUE i:int)
+BEGIN IncompatibleArgs.foo
+IncompatibleArgs.foo.i:int
+END IncompatibleArgs.foo
+END IncompatibleArgs

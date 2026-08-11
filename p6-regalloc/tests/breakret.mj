@@ -1,0 +1,55 @@
+proc putchar(c: int): int;
+
+type idx = 0..9;
+type bytes = [idx] byte;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+proc print_signed(n: int) {
+    if n < 0 then { putchar(45); print_int(-n); } else { print_int(n); }
+    putchar(10);
+}
+
+// Early `return` from inside a `while` — exit before the natural
+// fall-through.  The trace scheduler must keep the return-sink reachable.
+proc find_index(arr: bytes; len: int; target: byte): int {
+    var i: int = 0;
+    while i < len loop {
+        if arr[i] == target then return i;
+        i = i + 1;
+    }
+    return -1;
+}
+
+// `break` from a bare `loop` — branches out of the loop body to the
+// statement after the loop, where the function then falls through to
+// its return.
+proc sum_until_zero(arr: bytes; len: int): int {
+    var i: int = 0;
+    var s: int = 0;
+    loop {
+        if i >= len then break;
+        if arr[i] == 0 then break;
+        s = s + arr[i];
+        i = i + 1;
+    }
+    return s;
+}
+
+var a: bytes;
+
+{
+    var k: int = 0;
+    while k < 10 loop {
+        a[k] = (k + 1) * 7;            // 7, 14, 21, 28, ..., 70
+        k = k + 1;
+    }
+    a[3] = 0;                           // sentinel for break test
+
+    print_signed(find_index(a, 10, 49)); //  6  (early return)
+    print_signed(find_index(a, 10, 99)); // -1  (loop exits naturally, then return -1)
+    print_signed(sum_until_zero(a, 10)); // 7+14+21 = 42 (break on a[3]==0)
+}

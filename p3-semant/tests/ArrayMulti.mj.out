@@ -1,0 +1,6 @@
+BEGIN ArrayMulti
+ArrayMulti.a1=[][][][]int
+BEGIN ArrayMulti.0
+ArrayMulti.0.a:ref a1
+END ArrayMulti.0
+END ArrayMulti

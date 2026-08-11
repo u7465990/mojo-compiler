@@ -1,0 +1,8 @@
+BEGIN DefaultIncompatible
+DefaultIncompatible.t=Root object {
+0: f:()=DefaultIncompatible.F:()
+}
+DefaultIncompatible.F:()
+BEGIN DefaultIncompatible.F
+END DefaultIncompatible.F
+END DefaultIncompatible

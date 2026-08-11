@@ -1,0 +1,4 @@
+BEGIN VariableHasNoType
+VariableHasNoType.f:()
+VariableHasNoType.v:_ERROR
+END VariableHasNoType

@@ -1,0 +1,24 @@
+proc putchar(c: char);
+
+{
+  var x: int;
+
+  (* show is defined at module level *)
+  proc show() {
+    putchar(Val(x + 48, char));
+    putchar('\n');
+  }
+
+  proc outer() {
+    proc inner() {
+      (* inner calls show, which is 2 static-link hops up:
+         inner -> outer -> module(show's parent) *)
+      x = x + 1;
+      show();
+    }
+    inner();
+  }
+
+  x = 3;
+  outer();
+}

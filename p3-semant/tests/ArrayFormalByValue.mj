@@ -1,0 +1,3 @@
+proc foo(x:[]int): int {
+    return x[First(x)];
+}

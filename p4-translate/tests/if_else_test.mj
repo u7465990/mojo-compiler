@@ -1,0 +1,9 @@
+proc putchar(c: char);
+{
+  var x: int;
+  x = 5;
+  if x > 3 then { putchar('Y'); putchar('\n'); }
+  else { putchar('N'); putchar('\n'); }
+  if x < 3 then { putchar('Y'); putchar('\n'); }
+  else { putchar('N'); putchar('\n'); }
+}

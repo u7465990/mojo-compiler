@@ -1,0 +1,117 @@
+	.text
+compare_value_test:
+MOVE(
+ TEMP compare_value_test.1.x,
+ CONST 0),
+MOVE(
+ TEMP compare_value_test.1.b,
+ CONST 0),
+MOVE(
+ TEMP compare_value_test.1.x,
+ CONST 5),
+MOVE(
+ TEMP compare_value_test.1.b,
+ ESEQ(
+  MOVE(
+   TEMP t.0,
+   CONST 0),
+  BGT(
+   TEMP compare_value_test.1.x,
+   CONST 3,
+   L.0, L.1),
+  LABEL L.0,
+  MOVE(
+   TEMP t.0,
+   CONST 1),
+  LABEL L.1,
+  TEMP t.0)),
+BNE(
+ TEMP compare_value_test.1.b,
+ CONST 0,
+ L.2, L.3),
+LABEL L.2,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 65)),
+LABEL L.3,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP compare_value_test.1.b,
+ ESEQ(
+  MOVE(
+   TEMP t.1,
+   CONST 0),
+  BLT(
+   TEMP compare_value_test.1.x,
+   CONST 3,
+   L.4, L.5),
+  LABEL L.4,
+  MOVE(
+   TEMP t.1,
+   CONST 1),
+  LABEL L.5,
+  TEMP t.1)),
+BNE(
+ TEMP compare_value_test.1.b,
+ CONST 0,
+ L.6, L.7),
+LABEL L.6,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 89)),
+JUMP(
+ NAME L.8),
+LABEL L.7,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 66)),
+LABEL L.8,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP compare_value_test.1.b,
+ ESEQ(
+  MOVE(
+   TEMP t.2,
+   CONST 0),
+  BEQ(
+   TEMP compare_value_test.1.x,
+   CONST 5,
+   L.9, L.10),
+  LABEL L.9,
+  MOVE(
+   TEMP t.2,
+   CONST 1),
+  LABEL L.10,
+  TEMP t.2)),
+BNE(
+ TEMP compare_value_test.1.b,
+ CONST 0,
+ L.11, L.12),
+LABEL L.11,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 67)),
+LABEL L.12,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

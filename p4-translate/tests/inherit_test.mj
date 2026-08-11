@@ -1,0 +1,53 @@
+proc putchar(c: char);
+
+type Base = object {
+  x: int;
+  getX(): int = baseGetX;
+  tag(): int = baseTag;
+};
+
+type Derived = Base object {
+  y: int;
+  getX(): int = derivedGetX;
+  getY(): int = derivedGetY;
+};
+
+proc baseGetX(self: Base): int {
+  return self.x;
+}
+
+proc baseTag(self: Base): int {
+  return 7;
+}
+
+proc derivedGetX(self: Derived): int {
+  return self.x + 10;
+}
+
+proc derivedGetY(self: Derived): int {
+  return self.y;
+}
+
+{
+  var b: Base;
+  var d: Derived;
+
+  (* base: own methods *)
+  b = New(Base);
+  b.x = 3;
+  putchar(Val(b.getX() + 48, char));
+  putchar('\n');
+  putchar(Val(b.tag() + 48, char));
+  putchar('\n');
+
+  (* derived: override, new method, and inherited (tag) method *)
+  d = New(Derived);
+  d.x = 2;
+  d.y = 5;
+  putchar(Val(d.getX() + 48, char));
+  putchar('\n');
+  putchar(Val(d.getY() + 48, char));
+  putchar('\n');
+  putchar(Val(d.tag() + 48, char));
+  putchar('\n');
+}

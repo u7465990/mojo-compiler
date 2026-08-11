@@ -1,0 +1,27 @@
+proc putchar(c: char);
+
+type Counter = object {
+  value: int;
+  get(): int = getImpl;
+  inc() = incImpl;
+};
+
+proc getImpl(self: Counter): int {
+  return self.value;
+}
+
+proc incImpl(self: Counter) {
+  self.value = self.value + 1;
+}
+
+{
+  var c: Counter;
+  c = New(Counter);
+  c.inc();
+  c.inc();
+  c.inc();
+  putchar(Val(c.get() + 48, char));
+  putchar('\n');
+  putchar(Val(c.value + 48, char));
+  putchar('\n');
+}

@@ -1,0 +1,16 @@
+BEGIN ReturnProc
+ReturnProc.a:():char
+ReturnProc.aa:():():char
+BEGIN ReturnProc.a
+END ReturnProc.a
+BEGIN ReturnProc.aa
+END ReturnProc.aa
+BEGIN ReturnProc.5
+ReturnProc.5.b:():char
+ReturnProc.5.bb:():():char
+BEGIN ReturnProc.5.b
+END ReturnProc.5.b
+BEGIN ReturnProc.5.bb
+END ReturnProc.5.bb
+END ReturnProc.5
+END ReturnProc

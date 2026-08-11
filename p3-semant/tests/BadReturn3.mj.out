@@ -1,0 +1,5 @@
+BEGIN BadReturn3
+BadReturn3.f:()
+BEGIN BadReturn3.f
+END BadReturn3.f
+END BadReturn3

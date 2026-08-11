@@ -1,0 +1,35 @@
+proc putchar(c: int): int;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+// Nested procedure that captures `x` from its enclosing frame —
+// requires a static link to be passed and read at the call site.
+proc outer(x: int): int {
+    proc inner(y: int): int {
+        return x + y;
+    }
+    return inner(10);
+}
+
+// Nested procedure called multiple times — each call must use the
+// current outer activation's static link.
+proc accum(start: int): int {
+    var total: int = 0;
+    proc add(v: int) {
+        total = total + v;
+    }
+    add(start);
+    add(start * 2);
+    add(start * 3);
+    return total;
+}
+
+{
+    print_int(outer(7));    // 17
+    putchar(10);
+    print_int(accum(5));    // 5 + 10 + 15 = 30
+    putchar(10);
+}

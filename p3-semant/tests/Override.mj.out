@@ -1,0 +1,14 @@
+BEGIN Override
+Override.FooU:(VALUE u:U)
+Override.FooT:(VALUE t:T)
+Override.U=Root object {
+0: x:int
+0: foo:()=Override.FooU:(VALUE u:U)
+4: bar:()=null
+}
+Override.T=U object {
+4: y:int
+8: baz:()=null
+0: foo:()=Override.FooT:(VALUE t:T)
+}
+END Override

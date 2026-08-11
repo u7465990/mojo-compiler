@@ -1,0 +1,15 @@
+proc putchar(c: char);
+
+{
+  var a: ^ [] int;
+  var i: int;
+
+  a = New(^ [] int, 4);
+  i = 0;
+  while i < 4 loop {
+    if a^[i] == 0 then { putchar('Z'); }
+    else { putchar('X'); }
+    i = i + 1;
+  }
+  putchar('\n');
+}

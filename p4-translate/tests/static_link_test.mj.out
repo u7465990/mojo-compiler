@@ -1,0 +1,51 @@
+	.text
+static_link_test:
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 7),
+EXP(
+ CALL(
+  NAME static_link_test.1.inner,
+  TEMP %rbp))
+
+
+	.text
+static_link_test.1.inner:
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.0,
+    ADD(
+     MEM(
+      TEMP _link, 
+      CONST -8, 8, true, false),
+     CONST 48)),
+   BLT(
+    TEMP t.0,
+    CONST 0,
+    static_link_test.1.inner.badSub, L.1),
+   LABEL L.1,
+   BGT(
+    TEMP t.0,
+    CONST 1114111,
+    static_link_test.1.inner.badSub, L.2),
+   LABEL L.2,
+   TEMP t.0))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.0
+
+

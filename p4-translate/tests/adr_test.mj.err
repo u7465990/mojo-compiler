@@ -1,0 +1,2 @@
+ line 7, column 15: warning: unsafe '&'
+ line 7, column 14: warning: Loophole: unsafe operation

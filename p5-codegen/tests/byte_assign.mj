@@ -1,0 +1,10 @@
+proc putchar(c: int): int;
+
+var a: byte = 65;     // 'A'
+var b: byte;
+
+{
+    b = a + 1;        // 'B'
+    putchar(b);
+    putchar(10);
+}

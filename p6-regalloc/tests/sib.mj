@@ -1,0 +1,67 @@
+proc putchar(c: int): int;
+
+type idx = 0..7;
+type ints = [idx] int;
+type bytes = [idx] byte;
+
+var ia: ints;
+var ba: bytes;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+// Stores via global-array indexing — exercise scale=8 SIB store.
+proc fill_ints() {
+    var k: int = 0;
+    while k < 8 loop {
+        ia[k] = k * k;             // store at ia + k*8
+        k = k + 1;
+    }
+}
+
+// Loads via global-array indexing — exercise scale=8 SIB load.
+proc sum_ints(): int {
+    var k: int = 0;
+    var total: int = 0;
+    while k < 8 loop {
+        total = total + ia[k];     // load from ia + k*8
+        k = k + 1;
+    }
+    return total;
+}
+
+// Byte stores — exercise scale=1 SIB store with %al staging.
+proc fill_bytes() {
+    var k: int = 0;
+    while k < 5 loop {
+        ba[k] = 65 + k;            // store at ba + k
+        k = k + 1;
+    }
+}
+
+// Byte loads — exercise scale=1 SIB load with movsbq.
+proc print_bytes(len: int) {
+    var k: int = 0;
+    while k < len loop {
+        putchar(ba[k]);            // load from ba + k
+        k = k + 1;
+    }
+    putchar(10);
+}
+
+{
+    var j: int = 3;
+    fill_ints();
+    print_int(sum_ints());         // 0+1+4+9+16+25+36+49 = 140
+    putchar(10);
+
+    fill_bytes();
+    print_bytes(5);                // ABCDE
+
+    // Also exercise immediate stores at SIB:
+    ia[j] = 99;
+    print_int(ia[j]);              // 99
+    putchar(10);
+}

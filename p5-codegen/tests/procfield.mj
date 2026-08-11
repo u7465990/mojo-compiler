@@ -1,0 +1,37 @@
+proc putchar(c: int): int;
+
+type unary = proc(n: int): int;
+
+proc dbl(n: int): int { return n + n; }
+proc sqr(n: int): int { return n * n; }
+proc inc(n: int): int { return n + 1; }
+
+// Record whose fields are procedure values — exercises record-field
+// load followed by indirect call (`call *%reg`).  Closest the source
+// language gets to vtable-style dispatch without using `object`.
+type ops = { f: unary; g: unary };
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+// Apply a record's f then g in sequence.
+proc apply_pipeline(o: ops; x: int): int {
+    return o.g(o.f(x));
+}
+
+{
+    var o: ops;
+    o.f = dbl;
+    o.g = sqr;
+    print_int(o.f(5));            // dbl(5)        = 10
+    putchar(10);
+    print_int(o.g(6));            // sqr(6)        = 36
+    putchar(10);
+    print_int(apply_pipeline(o, 3)); // sqr(dbl(3)) = sqr(6) = 36
+    putchar(10);
+    o.f = inc;
+    print_int(apply_pipeline(o, 4)); // sqr(inc(4)) = sqr(5) = 25
+    putchar(10);
+}

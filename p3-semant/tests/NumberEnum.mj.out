@@ -1,0 +1,3 @@
+BEGIN NumberEnum
+NumberEnum.True:int=2
+END NumberEnum

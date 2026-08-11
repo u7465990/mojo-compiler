@@ -1,0 +1,6 @@
+BEGIN ArrayFormalByValue
+ArrayFormalByValue.foo:(VALUE x:[]int):int
+BEGIN ArrayFormalByValue.foo
+ArrayFormalByValue.foo.x:[]int
+END ArrayFormalByValue.foo
+END ArrayFormalByValue

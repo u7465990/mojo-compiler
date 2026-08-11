@@ -1,0 +1,6 @@
+type Rec = object {
+    x: int;
+    y, z: byte;
+    i: char;
+    b: int;
+};

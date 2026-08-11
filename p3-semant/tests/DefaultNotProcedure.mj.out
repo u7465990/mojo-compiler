@@ -1,0 +1,5 @@
+BEGIN DefaultNotProcedure
+DefaultNotProcedure.t=Root object {
+0: foo:():int=null
+}
+END DefaultNotProcedure

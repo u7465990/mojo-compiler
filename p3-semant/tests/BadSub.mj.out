@@ -1,0 +1,5 @@
+BEGIN BadSub
+BEGIN BadSub.0
+BadSub.0.v:int
+END BadSub.0
+END BadSub

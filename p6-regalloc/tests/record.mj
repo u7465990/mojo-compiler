@@ -1,0 +1,26 @@
+proc putchar(c: int): int;
+
+type point = { x: int; y: int };
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+// Record passed by var so field updates reflect at the call site.
+proc translate(var p: point; dx: int; dy: int) {
+    p.x = p.x + dx;
+    p.y = p.y + dy;
+}
+
+{
+    var p: point;
+    p.x = 3;
+    p.y = 4;
+    // |p|^2 = 9 + 16 = 25 — exercises field load + multiply + add.
+    print_int(p.x * p.x + p.y * p.y);
+    putchar(10);
+    translate(p, 10, 20);
+    print_int(p.x); putchar(32);    // 13
+    print_int(p.y); putchar(10);    // 24
+}

@@ -1,0 +1,8 @@
+BEGIN MethodRedefine
+MethodRedefine.A=Root object {
+0: foo:()=null
+}
+MethodRedefine.B=A object {
+4: foo:()=null
+}
+END MethodRedefine

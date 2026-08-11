@@ -1,0 +1,19 @@
+proc putchar(c: int): int;
+
+type idx = 0..4;
+type bytes = [idx] byte;
+
+proc shout(start: byte) {
+    var local: bytes;
+    var i: int = 0;
+    while i < 5 loop {
+        local[i] = start + i;
+        putchar(local[i]);
+        i = i + 1;
+    }
+    putchar(10);
+}
+
+{
+    shout(65);        // 'A'..'E'
+}

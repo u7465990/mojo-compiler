@@ -1,0 +1,26 @@
+BEGIN MethodCalls
+MethodCalls.A=Root object {
+0: p:():int=null
+}
+MethodCalls.AB=A object {
+4: p:():int=null
+}
+MethodCalls.Pa:(VALUE self:A):int
+MethodCalls.Pab:(VALUE self:AB):int
+MethodCalls.T1=AB object {
+4: p:():int=MethodCalls.Pab:(VALUE self:AB):int
+}
+MethodCalls.T2=A object {
+0: p:():int=MethodCalls.Pa:(VALUE self:A):int
+}
+MethodCalls.T3=AB object {
+4: p:():int=MethodCalls.Pa:(VALUE self:A):int
+}
+BEGIN MethodCalls.16
+MethodCalls.16.a:A
+MethodCalls.16.ab:AB
+MethodCalls.16.t1:T1
+MethodCalls.16.t2:T2
+MethodCalls.16.t3:T3
+END MethodCalls.16
+END MethodCalls

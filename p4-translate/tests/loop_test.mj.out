@@ -1,0 +1,65 @@
+	.text
+loop_test:
+MOVE(
+ TEMP loop_test.1.i,
+ CONST 0),
+MOVE(
+ TEMP loop_test.1.i,
+ CONST 0),
+LABEL L.0,
+BLT(
+ TEMP loop_test.1.i,
+ CONST 3,
+ L.1, L.2),
+LABEL L.1,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 65)),
+MOVE(
+ TEMP loop_test.1.i,
+ ADD(
+  TEMP loop_test.1.i,
+  CONST 1)),
+JUMP(
+ NAME L.0),
+LABEL L.2,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP loop_test.1.i,
+ CONST 0),
+LABEL L.3,
+LABEL L.4,
+BGE(
+ TEMP loop_test.1.i,
+ CONST 3,
+ L.6, L.7),
+LABEL L.6,
+JUMP(
+ NAME L.5),
+LABEL L.7,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 66)),
+MOVE(
+ TEMP loop_test.1.i,
+ ADD(
+  TEMP loop_test.1.i,
+  CONST 1)),
+JUMP(
+ NAME L.3),
+LABEL L.5,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

@@ -1,0 +1,6 @@
+BEGIN MethodExpr
+MethodExpr.T=Root object {
+0: foo:()=null
+}
+MethodExpr.foo:(VALUE _self_:T)=T.foo
+END MethodExpr

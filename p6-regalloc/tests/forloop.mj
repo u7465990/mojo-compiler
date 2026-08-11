@@ -1,0 +1,21 @@
+proc putchar(c: int): int;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+{
+    // Simple ascending for loop — exercises the FOR construct.
+    for i = 0 to 4 loop {
+        putchar(65 + i);
+    }
+    putchar(10);
+
+    // Stepping for loop with explicit step.
+    for j = 1 to 9 by 2 loop {
+        print_int(j);
+        putchar(32);
+    }
+    putchar(10);
+}

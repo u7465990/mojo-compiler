@@ -1,0 +1,217 @@
+	.text
+byte_array_test.fill:
+MOVE(
+ TEMP byte_array_test.fill.i,
+ CONST 0),
+MOVE(
+ TEMP byte_array_test.fill.i,
+ CONST 0),
+LABEL L.1,
+BLT(
+ TEMP byte_array_test.fill.i,
+ TEMP byte_array_test.fill.n,
+ L.2, L.3),
+LABEL L.2,
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.0,
+    MEM(
+     TEMP %rbp, 
+     CONST 16, 8, false, false)),
+   MOVE(
+    TEMP t.1,
+    TEMP byte_array_test.fill.i),
+   BLT(
+    TEMP t.1,
+    CONST 0,
+    byte_array_test.fill.badSub, L.4),
+   LABEL L.4,
+   BGE(
+    TEMP t.1,
+    MEM(
+     TEMP t.0, 
+     CONST 8, 8, false, false),
+    byte_array_test.fill.badSub, L.5),
+   LABEL L.5,
+   ADD(
+    MEM(
+     TEMP t.0, 
+     CONST 0, 8, false, false),
+    TEMP t.1)), 
+  CONST 0, 1, true, false),
+ ESEQ(
+  MOVE(
+   TEMP t.2,
+   MUL(
+    TEMP byte_array_test.fill.i,
+    CONST 10)),
+  BLT(
+   TEMP t.2,
+   CONST -128,
+   byte_array_test.fill.badSub, L.6),
+  LABEL L.6,
+  BGT(
+   TEMP t.2,
+   CONST 127,
+   byte_array_test.fill.badSub, L.7),
+  LABEL L.7,
+  TEMP t.2)),
+MOVE(
+ TEMP byte_array_test.fill.i,
+ ADD(
+  TEMP byte_array_test.fill.i,
+  CONST 1)),
+JUMP(
+ NAME L.1),
+LABEL L.3,
+LABEL L.0
+
+
+	.text
+byte_array_test:
+MOVE(
+ TEMP byte_array_test.3.b,
+ CONST 0),
+MOVE(
+ TEMP byte_array_test.3.i,
+ CONST 0),
+MOVE(
+ TEMP byte_array_test.3.b,
+ ESEQ(
+  MOVE(
+   TEMP t.3,
+   CONST 4),
+  BLT(
+   TEMP t.3,
+   CONST 0,
+   byte_array_test.badSub, L.8),
+  LABEL L.8,
+  MOVE(
+   TEMP t.4,
+   TEMP t.3),
+  MOVE(
+   TEMP t.5,
+   CONST 16),
+  MOVE(
+   TEMP t.5,
+   ADD(
+    TEMP t.5,
+    TEMP t.4)),
+  MOVE(
+   TEMP t.6,
+   CALL(
+    NAME calloc,
+    CONST 0,
+    CONST 1,
+    TEMP t.5)),
+  MOVE(
+   MEM(
+    TEMP t.6, 
+    CONST 0, 8, false, false),
+   ADD(
+    TEMP t.6,
+    CONST 16)),
+  MOVE(
+   MEM(
+    TEMP t.6, 
+    CONST 8, 8, false, false),
+   TEMP t.3),
+  TEMP t.6)),
+EXP(
+ CALL(
+  NAME byte_array_test.fill,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.9,
+    TEMP byte_array_test.3.b),
+   BEQ(
+    TEMP t.9,
+    CONST 0,
+    byte_array_test.badPtr, L.9),
+   LABEL L.9,
+   TEMP t.9),
+  CONST 4)),
+MOVE(
+ TEMP byte_array_test.3.i,
+ CONST 0),
+LABEL L.10,
+BLT(
+ TEMP byte_array_test.3.i,
+ CONST 4,
+ L.11, L.12),
+LABEL L.11,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.13,
+    ADD(
+     DIV(
+      MEM(
+       ESEQ(
+        MOVE(
+         TEMP t.11,
+         ESEQ(
+          MOVE(
+           TEMP t.10,
+           TEMP byte_array_test.3.b),
+          BEQ(
+           TEMP t.10,
+           CONST 0,
+           byte_array_test.badPtr, L.13),
+          LABEL L.13,
+          TEMP t.10)),
+        MOVE(
+         TEMP t.12,
+         TEMP byte_array_test.3.i),
+        BLT(
+         TEMP t.12,
+         CONST 0,
+         byte_array_test.badSub, L.14),
+        LABEL L.14,
+        BGE(
+         TEMP t.12,
+         MEM(
+          TEMP t.11, 
+          CONST 8, 8, false, false),
+         byte_array_test.badSub, L.15),
+        LABEL L.15,
+        ADD(
+         MEM(
+          TEMP t.11, 
+          CONST 0, 8, false, false),
+         TEMP t.12)), 
+       CONST 0, 1, true, false),
+      CONST 10),
+     CONST 48)),
+   BLT(
+    TEMP t.13,
+    CONST 0,
+    byte_array_test.badSub, L.16),
+   LABEL L.16,
+   BGT(
+    TEMP t.13,
+    CONST 1114111,
+    byte_array_test.badSub, L.17),
+   LABEL L.17,
+   TEMP t.13))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP byte_array_test.3.i,
+ ADD(
+  TEMP byte_array_test.3.i,
+  CONST 1)),
+JUMP(
+ NAME L.10),
+LABEL L.12
+
+

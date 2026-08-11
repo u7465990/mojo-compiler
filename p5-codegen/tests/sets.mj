@@ -1,0 +1,43 @@
+proc putchar(c: char): int;
+
+// Set types lower to bitmap arithmetic, which is the only way to drive the
+// IR's BINOP.OR / BINOP.AND / BINOP.XOR / BINOP.NOR arms from Mojo source —
+// the user-level expression grammar has no bitwise operators.
+
+type color = enum { red, green, blue, yellow };
+type colorset = set of color;
+
+// Print R / G / B / Y for each color present in s.
+proc dump(s: colorset) {
+    if color.red    in s then putchar('R');
+    if color.green  in s then putchar('G');
+    if color.blue   in s then putchar('B');
+    if color.yellow in s then putchar('Y');
+    putchar('\n');
+}
+
+var primary:   colorset;
+var secondary: colorset;
+
+{
+    var u, i, d, x: colorset;
+    Incl(primary,   color.red);
+    Incl(primary,   color.blue);
+    Incl(secondary, color.green);
+    Incl(secondary, color.yellow);
+    dump(primary);                    // RB
+    dump(secondary);                  // GY
+    u = primary + secondary;          // union   → bitwise OR
+    dump(u);                          // RGBY
+    i = primary * secondary;          // inter.  → bitwise AND
+    dump(i);                          // (empty line)
+    d = u - secondary;                // diff    → bitwise AND-NOT
+    dump(d);                          // RB  (= primary)
+    x = primary / u;                  // sym d.  → bitwise XOR
+    dump(x);                          // GY  (= secondary)
+
+    // Imperative mutation:
+    Excl(u, color.red);
+    Excl(u, color.yellow);
+    dump(u);                          // GB
+}

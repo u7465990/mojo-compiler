@@ -1,0 +1,6 @@
+BEGIN FieldMethodSameName
+FieldMethodSameName.T=Root object {
+0: f:int
+0: f:()=null
+}
+END FieldMethodSameName

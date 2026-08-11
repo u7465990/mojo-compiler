@@ -1,0 +1,13 @@
+BEGIN Override2
+Override2.A=Root object {
+0: m:()=Override2.P:(VALUE a:A)
+}
+Override2.B=A object {
+0: m:()=Override2.Q:(VALUE a:A)
+}
+Override2.C=A object {
+4: m:()=Override2.Q:(VALUE a:A)
+}
+Override2.P:(VALUE a:A)
+Override2.Q:(VALUE a:A)
+END Override2

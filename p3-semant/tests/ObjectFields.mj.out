@@ -1,0 +1,11 @@
+BEGIN ObjectFields
+ObjectFields.A=Root object {
+0: x:int
+}
+ObjectFields.B=A object {
+4: x:int
+}
+ObjectFields.C=B object {
+8: x:int
+}
+END ObjectFields

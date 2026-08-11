@@ -1,0 +1,5 @@
+BEGIN BadCompare
+BEGIN BadCompare.0
+BadCompare.0.v:bool
+END BadCompare.0
+END BadCompare

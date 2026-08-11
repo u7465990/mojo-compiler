@@ -1,0 +1,5 @@
+BEGIN BadAnd
+BEGIN BadAnd.0
+BadAnd.0.v:bool
+END BadAnd.0
+END BadAnd

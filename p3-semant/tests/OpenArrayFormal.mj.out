@@ -1,0 +1,6 @@
+BEGIN OpenArrayFormal
+OpenArrayFormal.foo:(VALUE a:[]int)
+BEGIN OpenArrayFormal.foo
+OpenArrayFormal.foo.a:[]int
+END OpenArrayFormal.foo
+END OpenArrayFormal

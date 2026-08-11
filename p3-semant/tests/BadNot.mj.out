@@ -1,0 +1,5 @@
+BEGIN BadNot
+BEGIN BadNot.0
+BadNot.0.v:bool
+END BadNot.0
+END BadNot

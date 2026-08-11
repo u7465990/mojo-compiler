@@ -1,0 +1,17 @@
+proc putchar(c: char);
+{
+  var i: int;
+  i = 0;
+  while i < 3 loop {
+    putchar('A');
+    i = i + 1;
+  }
+  putchar('\n');
+  i = 0;
+  loop {
+    if i >= 3 then break;
+    putchar('B');
+    i = i + 1;
+  }
+  putchar('\n');
+}

@@ -1,0 +1,28 @@
+proc putchar(c: int): int;
+
+// Print "<name>:Y" if cond else "<name>:N".
+proc check(name: byte; cond: bool) {
+    putchar(name);
+    putchar(58);
+    if cond then { putchar(89); } else { putchar(78); }
+    putchar(10);
+}
+
+{
+    var a: int = 5;
+    var b: int = 5;
+    var c: int = 7;
+    // Each line exercises one of the 6 conditional-branch lowerings.
+    check(61, a == b);     // == :Y
+    check(61, a == c);     // == :N
+    check(33, a != c);     // != :Y
+    check(33, a != b);     // != :N
+    check(60, a < c);      //  < :Y
+    check(60, a < b);      //  < :N
+    check(62, c > a);      //  > :Y
+    check(62, a > c);      //  > :N
+    check(76, a <= b);     // <= :Y
+    check(76, c <= a);     // <= :N
+    check(71, c >= a);     // >= :Y
+    check(71, a >= c);     // >= :N
+}

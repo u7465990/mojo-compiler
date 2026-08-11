@@ -1,0 +1,3 @@
+BEGIN OrdEnum
+OrdEnum.i:int=1
+END OrdEnum

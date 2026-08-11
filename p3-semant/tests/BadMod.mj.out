@@ -1,0 +1,5 @@
+BEGIN BadMod
+BEGIN BadMod.0
+BadMod.0.v:int
+END BadMod.0
+END BadMod

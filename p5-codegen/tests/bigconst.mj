@@ -1,0 +1,33 @@
+proc putchar(c: int): int;
+
+// Print a non-negative int (any 64-bit value) as decimal digits.
+proc print_pos(n: int) {
+    if n >= 10 then print_pos(n / 10);
+    putchar((n % 10) + 48);
+}
+
+proc print_signed(n: int) {
+    if n < 0 then {
+        putchar(45);
+        print_pos(-n);
+    } else {
+        print_pos(n);
+    }
+    putchar(10);
+}
+
+// 64-bit literals that don't fit in a 32-bit signed immediate force
+// the codegen into the `movabsq $imm,…` arm of the CONST case.
+// 9999999999 ≈ 1e10 is well above 2^31 = 2147483648.
+var big:    int =  9999999999;
+var nbig:   int = -9999999999;
+var bigger: int =  1234567890123;
+
+{
+    print_signed(big);            //  9999999999
+    print_signed(nbig);           // -9999999999
+    print_signed(big + 1);        // 10000000000
+    print_signed(big * 2);        // 19999999998
+    print_signed(bigger);         //  1234567890123
+    print_signed(bigger / 1000);  //  1234567890
+}

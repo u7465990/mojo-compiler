@@ -1,0 +1,15 @@
+BEGIN ExitAdd
+ExitAdd.exit:(VALUE i:int)
+ExitAdd.Integer=ref int
+ExitAdd.add:(VALUE x:Integer; VALUE y:Integer):Integer
+BEGIN ExitAdd.add
+ExitAdd.add.x:Integer
+ExitAdd.add.y:Integer
+ExitAdd.add.z:Integer
+END ExitAdd.add
+BEGIN ExitAdd.3
+ExitAdd.3.x:Integer
+ExitAdd.3.y:Integer
+ExitAdd.3.z:Integer
+END ExitAdd.3
+END ExitAdd

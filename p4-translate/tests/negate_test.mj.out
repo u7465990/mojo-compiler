@@ -1,0 +1,47 @@
+	.text
+negate_test:
+MOVE(
+ TEMP negate_test.1.x,
+ CONST 0),
+MOVE(
+ TEMP negate_test.1.x,
+ CONST -5),
+BLT(
+ TEMP negate_test.1.x,
+ CONST 0,
+ L.0, L.1),
+LABEL L.0,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 78)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.1,
+MOVE(
+ TEMP negate_test.1.x,
+ SUB(
+  CONST 0,
+  TEMP negate_test.1.x)),
+BGT(
+ TEMP negate_test.1.x,
+ CONST 0,
+ L.2, L.3),
+LABEL L.2,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 80)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.3
+
+

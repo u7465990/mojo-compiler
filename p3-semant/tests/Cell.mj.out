@@ -1,0 +1,11 @@
+BEGIN Cell
+Cell.Cell=Root object {
+0: x:int
+4: next:Cell
+}
+Cell.head:Cell
+Cell.append:(VALUE cell:Cell)
+BEGIN Cell.append
+Cell.append.cell:Cell
+END Cell.append
+END Cell

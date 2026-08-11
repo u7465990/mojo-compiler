@@ -1,0 +1,11 @@
+BEGIN FieldAccess
+FieldAccess.r:Root object {
+0: x:int
+4: r:Root object {
+0: y:int
+}
+8: z:int
+}
+BEGIN FieldAccess.6
+END FieldAccess.6
+END FieldAccess

@@ -1,0 +1,42 @@
+proc putchar(c: int): int;
+
+// Record with three byte fields followed by an int field.
+// Exercises sized field load/store at non-zero offsets within the
+// same record — `movb $imm,N(%rec)` for byte fields, `movq $imm,M(%rec)`
+// for the int, and `movsbq N(%rec),...` / `movq M(%rec),...` for reads.
+type pixel = { r: byte; g: byte; b: byte; alpha: int };
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+proc print_signed(n: int) {
+    if n < 0 then { putchar(45); print_int(-n); } else { print_int(n); }
+    putchar(10);
+}
+
+// Mutate via a `var` parameter so writes happen at distinct offsets.
+proc darken(var p: pixel) {
+    p.r = p.r - 10;
+    p.g = p.g - 10;
+    p.b = p.b - 10;
+    p.alpha = p.alpha + 1;
+}
+
+{
+    var p: pixel;
+    p.r = 100;
+    p.g = -50;            // negative byte → sign-extending load
+    p.b = 25;
+    p.alpha = 255;
+    print_signed(p.r);    //  100
+    print_signed(p.g);    //  -50
+    print_signed(p.b);    //   25
+    print_signed(p.alpha); // 255
+    darken(p);
+    print_signed(p.r);    //   90
+    print_signed(p.g);    //  -60
+    print_signed(p.b);    //   15
+    print_signed(p.alpha); // 256
+}

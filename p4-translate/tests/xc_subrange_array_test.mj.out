@@ -1,0 +1,381 @@
+	.text
+xc_subrange_array_test:
+MOVE(
+ TEMP xc_subrange_array_test.1.a,
+ CONST 0),
+MOVE(
+ TEMP xc_subrange_array_test.1.i,
+ CONST 0),
+MOVE(
+ TEMP xc_subrange_array_test.1.j,
+ CONST 0),
+MOVE(
+ TEMP xc_subrange_array_test.1.a,
+ ESEQ(
+  MOVE(
+   TEMP t.0,
+   CONST 3),
+  BLT(
+   TEMP t.0,
+   CONST 0,
+   xc_subrange_array_test.badSub, L.0),
+  LABEL L.0,
+  MOVE(
+   TEMP t.1,
+   TEMP t.0),
+  MOVE(
+   TEMP t.2,
+   CONST 4),
+  BLT(
+   TEMP t.2,
+   CONST 0,
+   xc_subrange_array_test.badSub, L.1),
+  LABEL L.1,
+  MOVE(
+   TEMP t.3,
+   MUL(
+    TEMP t.2,
+    TEMP t.1)),
+  MOVE(
+   TEMP t.4,
+   CONST 24),
+  MOVE(
+   TEMP t.4,
+   ADD(
+    TEMP t.4,
+    TEMP t.3)),
+  MOVE(
+   TEMP t.5,
+   CALL(
+    NAME calloc,
+    CONST 0,
+    CONST 1,
+    TEMP t.4)),
+  MOVE(
+   MEM(
+    TEMP t.5, 
+    CONST 0, 8, false, false),
+   ADD(
+    TEMP t.5,
+    CONST 24)),
+  MOVE(
+   MEM(
+    TEMP t.5, 
+    CONST 8, 8, false, false),
+   TEMP t.0),
+  MOVE(
+   MEM(
+    TEMP t.5, 
+    CONST 16, 8, false, false),
+   TEMP t.2),
+  MOVE(
+   TEMP t.8,
+   MEM(
+    TEMP t.5, 
+    CONST 8, 8, false, false)),
+  MOVE(
+   TEMP t.8,
+   MUL(
+    TEMP t.8,
+    MEM(
+     TEMP t.5, 
+     CONST 16, 8, false, false))),
+  MOVE(
+   TEMP t.6,
+   MEM(
+    TEMP t.5, 
+    CONST 0, 8, false, false)),
+  MOVE(
+   TEMP t.7,
+   CONST 0),
+  BGE(
+   TEMP t.7,
+   TEMP t.8,
+   L.4, L.2),
+  LABEL L.2,
+  MOVE(
+   MEM(
+    ADD(
+     TEMP t.6,
+     TEMP t.7), 
+    CONST 0, 1, false, false),
+   CONST 1),
+  MOVE(
+   TEMP t.7,
+   ADD(
+    TEMP t.7,
+    CONST 1)),
+  LABEL L.3,
+  BLT(
+   TEMP t.7,
+   TEMP t.8,
+   L.2, L.4),
+  LABEL L.4,
+  TEMP t.5)),
+MOVE(
+ TEMP xc_subrange_array_test.1.i,
+ CONST 0),
+LABEL L.5,
+BLT(
+ TEMP xc_subrange_array_test.1.i,
+ CONST 3,
+ L.6, L.7),
+LABEL L.6,
+MOVE(
+ TEMP xc_subrange_array_test.1.j,
+ CONST 0),
+LABEL L.8,
+BLT(
+ TEMP xc_subrange_array_test.1.j,
+ CONST 4,
+ L.9, L.10),
+LABEL L.9,
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.13,
+    ESEQ(
+     MOVE(
+      TEMP t.10,
+      ESEQ(
+       MOVE(
+        TEMP t.9,
+        TEMP xc_subrange_array_test.1.a),
+       BEQ(
+        TEMP t.9,
+        CONST 0,
+        xc_subrange_array_test.badPtr, L.11),
+       LABEL L.11,
+       TEMP t.9)),
+     MOVE(
+      TEMP t.11,
+      TEMP xc_subrange_array_test.1.i),
+     BLT(
+      TEMP t.11,
+      CONST 0,
+      xc_subrange_array_test.badSub, L.12),
+     LABEL L.12,
+     BGE(
+      TEMP t.11,
+      MEM(
+       TEMP t.10, 
+       CONST 8, 8, false, false),
+      xc_subrange_array_test.badSub, L.13),
+     LABEL L.13,
+     MOVE(
+      TEMP t.12,
+      CONST 1),
+     MOVE(
+      TEMP t.12,
+      MUL(
+       TEMP t.12,
+       MEM(
+        TEMP t.10, 
+        CONST 16, 8, false, false))),
+     MOVE(
+      MEM(
+       TEMP %rbp, 
+       CONST -16, 8, false, false),
+      ADD(
+       MEM(
+        TEMP t.10, 
+        CONST 0, 8, false, false),
+       MUL(
+        TEMP t.11,
+        TEMP t.12))),
+     MOVE(
+      MEM(
+       TEMP %rbp, 
+       CONST -8, 8, false, false),
+      MEM(
+       TEMP t.10, 
+       CONST 16, 8, false, false)),
+     TEMP %rbp)),
+   MOVE(
+    TEMP t.14,
+    TEMP xc_subrange_array_test.1.j),
+   BLT(
+    TEMP t.14,
+    CONST 0,
+    xc_subrange_array_test.badSub, L.14),
+   LABEL L.14,
+   BGE(
+    TEMP t.14,
+    MEM(
+     TEMP t.13, 
+     CONST -8, 8, false, false),
+    xc_subrange_array_test.badSub, L.15),
+   LABEL L.15,
+   ADD(
+    MEM(
+     TEMP t.13, 
+     CONST -16, 8, false, false),
+    TEMP t.14)), 
+  CONST 0, 1, false, false),
+ ESEQ(
+  MOVE(
+   TEMP t.15,
+   ADD(
+    ADD(
+     MUL(
+      TEMP xc_subrange_array_test.1.i,
+      CONST 10),
+     TEMP xc_subrange_array_test.1.j),
+    CONST 1)),
+  BLT(
+   TEMP t.15,
+   CONST 1,
+   xc_subrange_array_test.badSub, L.16),
+  LABEL L.16,
+  BGT(
+   TEMP t.15,
+   CONST 127,
+   xc_subrange_array_test.badSub, L.17),
+  LABEL L.17,
+  TEMP t.15)),
+MOVE(
+ TEMP xc_subrange_array_test.1.j,
+ ADD(
+  TEMP xc_subrange_array_test.1.j,
+  CONST 1)),
+JUMP(
+ NAME L.8),
+LABEL L.10,
+MOVE(
+ TEMP xc_subrange_array_test.1.i,
+ ADD(
+  TEMP xc_subrange_array_test.1.i,
+  CONST 1)),
+JUMP(
+ NAME L.5),
+LABEL L.7,
+MOVE(
+ TEMP xc_subrange_array_test.1.i,
+ CONST 0),
+LABEL L.18,
+BLT(
+ TEMP xc_subrange_array_test.1.i,
+ CONST 3,
+ L.19, L.20),
+LABEL L.19,
+MOVE(
+ TEMP xc_subrange_array_test.1.j,
+ CONST 0),
+LABEL L.21,
+BLT(
+ TEMP xc_subrange_array_test.1.j,
+ CONST 4,
+ L.22, L.23),
+LABEL L.22,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ADD(
+   MEM(
+    ESEQ(
+     MOVE(
+      TEMP t.20,
+      ESEQ(
+       MOVE(
+        TEMP t.17,
+        ESEQ(
+         MOVE(
+          TEMP t.16,
+          TEMP xc_subrange_array_test.1.a),
+         BEQ(
+          TEMP t.16,
+          CONST 0,
+          xc_subrange_array_test.badPtr, L.24),
+         LABEL L.24,
+         TEMP t.16)),
+       MOVE(
+        TEMP t.18,
+        TEMP xc_subrange_array_test.1.i),
+       BLT(
+        TEMP t.18,
+        CONST 0,
+        xc_subrange_array_test.badSub, L.25),
+       LABEL L.25,
+       BGE(
+        TEMP t.18,
+        MEM(
+         TEMP t.17, 
+         CONST 8, 8, false, false),
+        xc_subrange_array_test.badSub, L.26),
+       LABEL L.26,
+       MOVE(
+        TEMP t.19,
+        CONST 1),
+       MOVE(
+        TEMP t.19,
+        MUL(
+         TEMP t.19,
+         MEM(
+          TEMP t.17, 
+          CONST 16, 8, false, false))),
+       MOVE(
+        MEM(
+         TEMP %rbp, 
+         CONST -32, 8, false, false),
+        ADD(
+         MEM(
+          TEMP t.17, 
+          CONST 0, 8, false, false),
+         MUL(
+          TEMP t.18,
+          TEMP t.19))),
+       MOVE(
+        MEM(
+         TEMP %rbp, 
+         CONST -24, 8, false, false),
+        MEM(
+         TEMP t.17, 
+         CONST 16, 8, false, false)),
+       TEMP %rbp)),
+     MOVE(
+      TEMP t.21,
+      TEMP xc_subrange_array_test.1.j),
+     BLT(
+      TEMP t.21,
+      CONST 0,
+      xc_subrange_array_test.badSub, L.27),
+     LABEL L.27,
+     BGE(
+      TEMP t.21,
+      MEM(
+       TEMP t.20, 
+       CONST -24, 8, false, false),
+      xc_subrange_array_test.badSub, L.28),
+     LABEL L.28,
+     ADD(
+      MEM(
+       TEMP t.20, 
+       CONST -32, 8, false, false),
+      TEMP t.21)), 
+    CONST 0, 1, false, false),
+   CONST 47))),
+MOVE(
+ TEMP xc_subrange_array_test.1.j,
+ ADD(
+  TEMP xc_subrange_array_test.1.j,
+  CONST 1)),
+JUMP(
+ NAME L.21),
+LABEL L.23,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP xc_subrange_array_test.1.i,
+ ADD(
+  TEMP xc_subrange_array_test.1.i,
+  CONST 1)),
+JUMP(
+ NAME L.18),
+LABEL L.20
+
+

@@ -1,0 +1,16 @@
+proc FooU (
+    val u: U;
+  );
+proc FooT (
+    val t: T;
+  );
+type U = Root object {
+    x: int;
+    foo() = FooU;
+    bar();
+};
+type T = U object {
+    y: int;
+    baz();
+    foo = FooT;
+};

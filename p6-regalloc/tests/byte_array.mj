@@ -1,0 +1,16 @@
+proc putchar(c: int): int;
+
+type idx = 0..9;
+type bytes = [idx] byte;
+
+var arr: bytes;
+
+{
+    arr[0] = 72;      // 'H'
+    arr[1] = 105;     // 'i'
+    arr[2] = 33;      // '!'
+    putchar(arr[0]);
+    putchar(arr[1]);
+    putchar(arr[2]);
+    putchar(10);
+}

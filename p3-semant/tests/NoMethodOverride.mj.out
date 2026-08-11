@@ -1,0 +1,5 @@
+BEGIN NoMethodOverride
+NoMethodOverride.S=Root object {
+0: f:null=__BUILTIN__.First:(...)
+}
+END NoMethodOverride

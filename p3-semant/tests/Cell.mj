@@ -1,0 +1,9 @@
+type Cell = object {
+  x: int;
+  next: Cell;
+};
+var head: Cell;
+proc append(cell: Cell) {
+  cell.next = head;
+  head = cell;
+}

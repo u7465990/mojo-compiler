@@ -1,0 +1,32 @@
+proc putchar(c: int): int;
+
+// Print a non-negative int as decimal digits.
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+proc print_signed(n: int) {
+    if n < 0 then {
+        putchar(45);
+        print_int(-n);
+    } else {
+        print_int(n);
+    }
+    putchar(10);
+}
+
+{
+    var a: int = 17;
+    var b: int = 4;
+    print_signed(a + b);    // 21
+    print_signed(a - b);    // 13
+    print_signed(a * b);    // 68 (general imulq)
+    print_signed(a / b);    // 4  (general idivq)
+    print_signed(a % b);    // 1  (modulo via %rdx)
+    print_signed(-a);       // -17
+    print_signed(a * 8);    // 136 (strength reduced: salq $3)
+    print_signed(a / 4);    // 4   (strength reduced: sarq $2)
+    print_signed(a * 7);    // 119 (true imulq with imm)
+    print_signed(100 % 7);  // 2
+}

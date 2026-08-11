@@ -1,0 +1,5 @@
+BEGIN OpenArrayField
+OpenArrayField.r=Root object {
+0: f:[]int
+}
+END OpenArrayField

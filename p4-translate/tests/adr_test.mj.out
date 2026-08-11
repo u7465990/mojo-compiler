@@ -1,0 +1,64 @@
+	.text
+adr_test:
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+MOVE(
+ TEMP adr_test.1.p,
+ CONST 0),
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+MOVE(
+ TEMP adr_test.1.p,
+ ADD(
+  TEMP %rbp,
+  CONST -8)),
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.0,
+    TEMP adr_test.1.p),
+   BEQ(
+    TEMP t.0,
+    CONST 0,
+    adr_test.badPtr, L.0),
+   LABEL L.0,
+   TEMP t.0), 
+  CONST 0, 8, true, false),
+ CONST 5),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.1,
+    ADD(
+     MEM(
+      TEMP %rbp, 
+      CONST -8, 8, true, false),
+     CONST 48)),
+   BLT(
+    TEMP t.1,
+    CONST 0,
+    adr_test.badSub, L.1),
+   LABEL L.1,
+   BGT(
+    TEMP t.1,
+    CONST 1114111,
+    adr_test.badSub, L.2),
+   LABEL L.2,
+   TEMP t.1))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

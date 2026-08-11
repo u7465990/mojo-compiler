@@ -1,0 +1,5 @@
+BEGIN BadAdd
+BEGIN BadAdd.0
+BadAdd.0.v:int
+END BadAdd.0
+END BadAdd

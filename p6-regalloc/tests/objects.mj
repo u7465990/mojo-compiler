@@ -1,0 +1,49 @@
+proc putchar(c: int): int;
+
+// An Animal has a virtual `voice` method, defaulting to generic_voice.
+// Dog and Cat override it.  Calling a.voice() through an Animal-typed
+// designator dispatches via the object's vtable — exercises the
+// vtable-pointer load + indirect `call *%reg` path.
+type Animal = object {
+    legs: int;
+    voice(): int = generic_voice
+};
+
+type Dog = Animal object {
+    voice = dog_voice
+};
+
+type Cat = Animal object {
+    voice = cat_voice
+};
+
+proc generic_voice(self: Animal): int { return self.legs; }
+proc dog_voice    (self: Animal): int { return self.legs * 100; }
+proc cat_voice    (self: Animal): int { return self.legs * 1000; }
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+// Takes an Animal — the static type at the call site is fixed, but
+// the actual method picked depends on the dynamic type.
+proc speak(a: Animal) {
+    print_int(a.voice());
+    putchar(10);
+}
+
+{
+    var a: Animal;
+    var d: Dog;
+    var c: Cat;
+    a = New(Animal);
+    d = New(Dog);
+    c = New(Cat);
+    a.legs = 4;
+    d.legs = 4;
+    c.legs = 4;
+    speak(a);          // 4    — generic_voice
+    speak(d);          // 400  — dog_voice via Dog's vtable
+    speak(c);          // 4000 — cat_voice via Cat's vtable
+}

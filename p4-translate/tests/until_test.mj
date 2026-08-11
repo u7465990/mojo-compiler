@@ -1,0 +1,16 @@
+proc putchar(c: char);
+{
+  var i: int;
+  i = 0;
+  loop {
+    i = i + 1;
+  } until i >= 3;
+  putchar(Val(i + 48, char));
+  putchar('\n');
+  i = 0;
+  while i < 5 loop {
+    i = i + 1;
+  } until i >= 3;
+  putchar(Val(i + 48, char));
+  putchar('\n');
+}

@@ -1,0 +1,342 @@
+	.text
+xc_multi_array_test:
+MOVE(
+ TEMP xc_multi_array_test.1.a,
+ CONST 0),
+MOVE(
+ TEMP xc_multi_array_test.1.i,
+ CONST 0),
+MOVE(
+ TEMP xc_multi_array_test.1.j,
+ CONST 0),
+MOVE(
+ TEMP xc_multi_array_test.1.a,
+ ESEQ(
+  MOVE(
+   TEMP t.0,
+   CONST 3),
+  BLT(
+   TEMP t.0,
+   CONST 0,
+   xc_multi_array_test.badSub, L.0),
+  LABEL L.0,
+  MOVE(
+   TEMP t.1,
+   TEMP t.0),
+  MOVE(
+   TEMP t.2,
+   CONST 4),
+  BLT(
+   TEMP t.2,
+   CONST 0,
+   xc_multi_array_test.badSub, L.1),
+  LABEL L.1,
+  MOVE(
+   TEMP t.3,
+   MUL(
+    TEMP t.2,
+    TEMP t.1)),
+  MOVE(
+   TEMP t.4,
+   CONST 24),
+  MOVE(
+   TEMP t.4,
+   ADD(
+    TEMP t.4,
+    MUL(
+     TEMP t.3,
+     CONST 8))),
+  MOVE(
+   TEMP t.5,
+   CALL(
+    NAME calloc,
+    CONST 0,
+    CONST 1,
+    TEMP t.4)),
+  MOVE(
+   MEM(
+    TEMP t.5, 
+    CONST 0, 8, false, false),
+   ADD(
+    TEMP t.5,
+    CONST 24)),
+  MOVE(
+   MEM(
+    TEMP t.5, 
+    CONST 8, 8, false, false),
+   TEMP t.0),
+  MOVE(
+   MEM(
+    TEMP t.5, 
+    CONST 16, 8, false, false),
+   TEMP t.2),
+  TEMP t.5)),
+MOVE(
+ TEMP xc_multi_array_test.1.i,
+ CONST 0),
+LABEL L.2,
+BLT(
+ TEMP xc_multi_array_test.1.i,
+ CONST 3,
+ L.3, L.4),
+LABEL L.3,
+MOVE(
+ TEMP xc_multi_array_test.1.j,
+ CONST 0),
+LABEL L.5,
+BLT(
+ TEMP xc_multi_array_test.1.j,
+ CONST 4,
+ L.6, L.7),
+LABEL L.6,
+MOVE(
+ MEM(
+  ESEQ(
+   MOVE(
+    TEMP t.12,
+    ESEQ(
+     MOVE(
+      TEMP t.9,
+      ESEQ(
+       MOVE(
+        TEMP t.8,
+        TEMP xc_multi_array_test.1.a),
+       BEQ(
+        TEMP t.8,
+        CONST 0,
+        xc_multi_array_test.badPtr, L.8),
+       LABEL L.8,
+       TEMP t.8)),
+     MOVE(
+      TEMP t.10,
+      TEMP xc_multi_array_test.1.i),
+     BLT(
+      TEMP t.10,
+      CONST 0,
+      xc_multi_array_test.badSub, L.9),
+     LABEL L.9,
+     BGE(
+      TEMP t.10,
+      MEM(
+       TEMP t.9, 
+       CONST 8, 8, false, false),
+      xc_multi_array_test.badSub, L.10),
+     LABEL L.10,
+     MOVE(
+      TEMP t.11,
+      CONST 8),
+     MOVE(
+      TEMP t.11,
+      MUL(
+       TEMP t.11,
+       MEM(
+        TEMP t.9, 
+        CONST 16, 8, false, false))),
+     MOVE(
+      MEM(
+       TEMP %rbp, 
+       CONST -16, 8, false, false),
+      ADD(
+       MEM(
+        TEMP t.9, 
+        CONST 0, 8, false, false),
+       MUL(
+        TEMP t.10,
+        TEMP t.11))),
+     MOVE(
+      MEM(
+       TEMP %rbp, 
+       CONST -8, 8, false, false),
+      MEM(
+       TEMP t.9, 
+       CONST 16, 8, false, false)),
+     TEMP %rbp)),
+   MOVE(
+    TEMP t.13,
+    TEMP xc_multi_array_test.1.j),
+   BLT(
+    TEMP t.13,
+    CONST 0,
+    xc_multi_array_test.badSub, L.11),
+   LABEL L.11,
+   BGE(
+    TEMP t.13,
+    MEM(
+     TEMP t.12, 
+     CONST -8, 8, false, false),
+    xc_multi_array_test.badSub, L.12),
+   LABEL L.12,
+   ADD(
+    MEM(
+     TEMP t.12, 
+     CONST -16, 8, false, false),
+    MUL(
+     TEMP t.13,
+     CONST 8))), 
+  CONST 0, 8, true, false),
+ ADD(
+  MUL(
+   TEMP xc_multi_array_test.1.i,
+   CONST 10),
+  TEMP xc_multi_array_test.1.j)),
+MOVE(
+ TEMP xc_multi_array_test.1.j,
+ ADD(
+  TEMP xc_multi_array_test.1.j,
+  CONST 1)),
+JUMP(
+ NAME L.5),
+LABEL L.7,
+MOVE(
+ TEMP xc_multi_array_test.1.i,
+ ADD(
+  TEMP xc_multi_array_test.1.i,
+  CONST 1)),
+JUMP(
+ NAME L.2),
+LABEL L.4,
+MOVE(
+ TEMP xc_multi_array_test.1.i,
+ CONST 0),
+LABEL L.13,
+BLT(
+ TEMP xc_multi_array_test.1.i,
+ CONST 3,
+ L.14, L.15),
+LABEL L.14,
+MOVE(
+ TEMP xc_multi_array_test.1.j,
+ CONST 0),
+LABEL L.16,
+BLT(
+ TEMP xc_multi_array_test.1.j,
+ CONST 4,
+ L.17, L.18),
+LABEL L.17,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.20,
+    ADD(
+     MEM(
+      ESEQ(
+       MOVE(
+        TEMP t.18,
+        ESEQ(
+         MOVE(
+          TEMP t.15,
+          ESEQ(
+           MOVE(
+            TEMP t.14,
+            TEMP xc_multi_array_test.1.a),
+           BEQ(
+            TEMP t.14,
+            CONST 0,
+            xc_multi_array_test.badPtr, L.19),
+           LABEL L.19,
+           TEMP t.14)),
+         MOVE(
+          TEMP t.16,
+          TEMP xc_multi_array_test.1.i),
+         BLT(
+          TEMP t.16,
+          CONST 0,
+          xc_multi_array_test.badSub, L.20),
+         LABEL L.20,
+         BGE(
+          TEMP t.16,
+          MEM(
+           TEMP t.15, 
+           CONST 8, 8, false, false),
+          xc_multi_array_test.badSub, L.21),
+         LABEL L.21,
+         MOVE(
+          TEMP t.17,
+          CONST 8),
+         MOVE(
+          TEMP t.17,
+          MUL(
+           TEMP t.17,
+           MEM(
+            TEMP t.15, 
+            CONST 16, 8, false, false))),
+         MOVE(
+          MEM(
+           TEMP %rbp, 
+           CONST -32, 8, false, false),
+          ADD(
+           MEM(
+            TEMP t.15, 
+            CONST 0, 8, false, false),
+           MUL(
+            TEMP t.16,
+            TEMP t.17))),
+         MOVE(
+          MEM(
+           TEMP %rbp, 
+           CONST -24, 8, false, false),
+          MEM(
+           TEMP t.15, 
+           CONST 16, 8, false, false)),
+         TEMP %rbp)),
+       MOVE(
+        TEMP t.19,
+        TEMP xc_multi_array_test.1.j),
+       BLT(
+        TEMP t.19,
+        CONST 0,
+        xc_multi_array_test.badSub, L.22),
+       LABEL L.22,
+       BGE(
+        TEMP t.19,
+        MEM(
+         TEMP t.18, 
+         CONST -24, 8, false, false),
+        xc_multi_array_test.badSub, L.23),
+       LABEL L.23,
+       ADD(
+        MEM(
+         TEMP t.18, 
+         CONST -32, 8, false, false),
+        MUL(
+         TEMP t.19,
+         CONST 8))), 
+      CONST 0, 8, true, false),
+     CONST 48)),
+   BLT(
+    TEMP t.20,
+    CONST 0,
+    xc_multi_array_test.badSub, L.24),
+   LABEL L.24,
+   BGT(
+    TEMP t.20,
+    CONST 1114111,
+    xc_multi_array_test.badSub, L.25),
+   LABEL L.25,
+   TEMP t.20))),
+MOVE(
+ TEMP xc_multi_array_test.1.j,
+ ADD(
+  TEMP xc_multi_array_test.1.j,
+  CONST 1)),
+JUMP(
+ NAME L.16),
+LABEL L.18,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+MOVE(
+ TEMP xc_multi_array_test.1.i,
+ ADD(
+  TEMP xc_multi_array_test.1.i,
+  CONST 1)),
+JUMP(
+ NAME L.13),
+LABEL L.15
+
+

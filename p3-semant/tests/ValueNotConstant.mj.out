@@ -1,0 +1,4 @@
+BEGIN ValueNotConstant
+ValueNotConstant.v:int=null
+ValueNotConstant.x:int
+END ValueNotConstant

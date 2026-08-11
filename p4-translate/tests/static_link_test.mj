@@ -1,0 +1,11 @@
+proc putchar(c: char);
+{
+  var x: int;
+  proc inner() {
+    putchar(Val(x + 48, char));
+    putchar('\n');
+  }
+
+  x = 7;
+  inner();
+}

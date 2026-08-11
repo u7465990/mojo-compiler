@@ -1,0 +1,38 @@
+proc putchar(c: int): int;
+
+// Forces all values through registers (no compile-time folding).
+var seven:  int =  7;
+var nseven: int = -7;
+var three:  int =  3;
+var nthree: int = -3;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+proc print_signed(n: int) {
+    if n < 0 then {
+        putchar(45);
+        print_int(-n);
+    } else {
+        print_int(n);
+    }
+    putchar(10);
+}
+
+// Exercises `cqto` + `idivq` with all four sign combinations.
+// Mojo defines `/` as floor-of-quotient and `%` as the matching
+// remainder (`x - y * (x / y)`).  The frontend emits the
+// trunc→floor adjustment around the hardware idivq, so for
+// negative operands the results differ from C/Java.
+{
+    print_signed(seven  / three);     //  2
+    print_signed(seven  % three);     //  1
+    print_signed(nseven / three);     // -3  (floor:  -7 / 3  rounds toward -∞)
+    print_signed(nseven % three);     //  2  (-7 - 3·(-3) = 2)
+    print_signed(seven  / nthree);    // -3  (floor:   7 / -3 rounds toward -∞)
+    print_signed(seven  % nthree);    // -2  ( 7 - (-3)·(-3) = -2)
+    print_signed(nseven / nthree);    //  2
+    print_signed(nseven % nthree);    // -1
+}

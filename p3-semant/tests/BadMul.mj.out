@@ -1,0 +1,5 @@
+BEGIN BadMul
+BEGIN BadMul.0
+BadMul.0.v:int
+END BadMul.0
+END BadMul

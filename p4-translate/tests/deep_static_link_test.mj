@@ -1,0 +1,17 @@
+proc putchar(c: char);
+
+{
+  var x: int;
+  proc level1() {
+    proc level2() {
+      putchar(Val(x + 48, char));
+      putchar('\n');
+    }
+    x = x + 1;
+    level2();
+  }
+  x = 4;
+  level1();
+  putchar(Val(x + 48, char));
+  putchar('\n');
+}

@@ -1,0 +1,68 @@
+	.text
+bool_test:
+MOVE(
+ TEMP bool_test.1.x,
+ CONST 0),
+MOVE(
+ TEMP bool_test.1.x,
+ CONST 5),
+BGT(
+ TEMP bool_test.1.x,
+ CONST 3,
+ L.2, L.1),
+LABEL L.2,
+BLT(
+ TEMP bool_test.1.x,
+ CONST 10,
+ L.0, L.1),
+LABEL L.0,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 65)),
+LABEL L.1,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+BLT(
+ TEMP bool_test.1.x,
+ CONST 3,
+ L.3, L.5),
+LABEL L.5,
+BGT(
+ TEMP bool_test.1.x,
+ CONST 4,
+ L.3, L.4),
+LABEL L.3,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 66)),
+LABEL L.4,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+BGT(
+ TEMP bool_test.1.x,
+ CONST 10,
+ L.7, L.6),
+LABEL L.6,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 67)),
+LABEL L.7,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

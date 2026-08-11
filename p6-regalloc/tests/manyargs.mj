@@ -1,0 +1,19 @@
+proc putchar(c: int): int;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+// 8 arguments — first 6 in %rdi/%rsi/%rdx/%rcx/%r8/%r9, last 2 on stack.
+proc sum8(a: int; b: int; c: int; d: int;
+          e: int; f: int; g: int; h: int): int {
+    return a + b + c + d + e + f + g + h;
+}
+
+{
+    print_int(sum8(1, 2, 3, 4, 5, 6, 7, 8));   // 36
+    putchar(10);
+    print_int(sum8(10, 20, 30, 40, 50, 60, 70, 80));  // 360
+    putchar(10);
+}

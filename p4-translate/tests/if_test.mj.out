@@ -1,0 +1,42 @@
+	.text
+if_test:
+MOVE(
+ TEMP if_test.1.x,
+ CONST 0),
+MOVE(
+ TEMP if_test.1.x,
+ CONST 42),
+BGT(
+ TEMP if_test.1.x,
+ CONST 10,
+ L.0, L.1),
+LABEL L.0,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 89)),
+LABEL L.1,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+BLT(
+ TEMP if_test.1.x,
+ CONST 10,
+ L.2, L.3),
+LABEL L.2,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 89)),
+LABEL L.3,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10))
+
+

@@ -1,0 +1,84 @@
+	.text
+upward_static_link_test:
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 3),
+EXP(
+ CALL(
+  NAME upward_static_link_test.1.outer,
+  TEMP %rbp))
+
+
+	.text
+upward_static_link_test.1.show:
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  ESEQ(
+   MOVE(
+    TEMP t.0,
+    ADD(
+     MEM(
+      TEMP _link, 
+      CONST -8, 8, true, false),
+     CONST 48)),
+   BLT(
+    TEMP t.0,
+    CONST 0,
+    upward_static_link_test.1.show.badSub, L.1),
+   LABEL L.1,
+   BGT(
+    TEMP t.0,
+    CONST 1114111,
+    upward_static_link_test.1.show.badSub, L.2),
+   LABEL L.2,
+   TEMP t.0))),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.0
+
+
+	.text
+upward_static_link_test.1.outer:
+EXP(
+ CALL(
+  NAME upward_static_link_test.1.outer.inner,
+  TEMP %rbp)),
+LABEL L.3
+
+
+	.text
+upward_static_link_test.1.outer.inner:
+MOVE(
+ MEM(
+  MEM(
+   TEMP _link, 
+   CONST -8, 8, false, false), 
+  CONST -8, 8, true, false),
+ ADD(
+  MEM(
+   MEM(
+    TEMP _link, 
+    CONST -8, 8, false, false), 
+   CONST -8, 8, true, false),
+  CONST 1)),
+EXP(
+ CALL(
+  NAME upward_static_link_test.1.show,
+  MEM(
+   TEMP _link, 
+   CONST -8, 8, false, false))),
+LABEL L.4
+
+

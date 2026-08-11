@@ -1,0 +1,19 @@
+proc putchar(c: char);
+{
+  proc printArr(var a: [] char) {
+    var i: int;
+    i = 0;
+    while i < Number(a) loop {
+      putchar(a[i]);
+      i = i + 1;
+    }
+    putchar('\n');
+  }
+
+  var buf: ^ [] char;
+  buf = New(^ [] char, 3);
+  buf^[0] = 'H';
+  buf^[1] = 'i';
+  buf^[2] = '!';
+  printArr(buf^);
+}

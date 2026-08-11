@@ -1,0 +1,28 @@
+proc putchar(c: int): int;
+
+// Print "<name>:Y" if cond else "<name>:N".
+proc check(name: byte; cond: bool) {
+    putchar(name);
+    putchar(58);
+    if cond then { putchar(89); } else { putchar(78); }
+    putchar(10);
+}
+
+// Each comparison has the constant on the LEFT side, which exercises
+// the `CONST32 vs Exp` arms of CJUMP that swap operands and reverse
+// the predicate (e.g. `5 < x` becomes `cmpq $5,x; jg ...`).
+{
+    var x: int = 7;
+    check(61, 7 == x);     // = :Y  (7 == 7)
+    check(61, 5 == x);     // = :N
+    check(33, 5 != x);     // ! :Y
+    check(33, 7 != x);     // ! :N
+    check(60, 5 < x);      // < :Y  (5 < 7) — swap → jg
+    check(60, 9 < x);      // < :N
+    check(62, 9 > x);      // > :Y  (9 > 7) — swap → jl
+    check(62, 5 > x);      // > :N
+    check(76, 7 <= x);     // L :Y  (7 <= 7) — swap → jge
+    check(76, 9 <= x);     // L :N
+    check(71, 7 >= x);     // G :Y  (7 >= 7) — swap → jle
+    check(71, 5 >= x);     // G :N
+}

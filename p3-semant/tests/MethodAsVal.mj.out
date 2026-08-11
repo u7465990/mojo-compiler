@@ -1,0 +1,9 @@
+BEGIN MethodAsVal
+MethodAsVal.T=Root object {
+0: p:()=null
+}
+MethodAsVal.v:T
+BEGIN MethodAsVal.5
+MethodAsVal.5.q:_ERROR
+END MethodAsVal.5
+END MethodAsVal

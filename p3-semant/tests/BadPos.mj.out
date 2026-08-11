@@ -1,0 +1,5 @@
+BEGIN BadPos
+BEGIN BadPos.0
+BadPos.0.v:bool
+END BadPos.0
+END BadPos

@@ -1,0 +1,56 @@
+proc putchar(c: int): int;
+
+// 4x4 int matrix — exercises composed address calc:
+//   &m[i][j] = m + i*32 + j*8
+// The outer i*32 strength-reduces to `salq $5`; the inner j*8
+// folds into a SIB load/store as `disp(base, j, 8)`.
+type ridx = 0..3;
+type cidx = 0..3;
+type matrix = [ridx] [cidx] int;
+
+var m: matrix;
+
+proc print_int(n: int) {
+    if n >= 10 then print_int(n / 10);
+    putchar((n % 10) + 48);
+}
+
+proc fill() {
+    var i: int = 0;
+    while i < 4 loop {
+        var j: int = 0;
+        while j < 4 loop {
+            m[i][j] = i * 10 + j;
+            j = j + 1;
+        }
+        i = i + 1;
+    }
+}
+
+// Diagonal sum — both indices vary together.
+proc print_diag() {
+    var i: int = 0;
+    while i < 4 loop {
+        print_int(m[i][i]);
+        putchar(32);
+        i = i + 1;
+    }
+    putchar(10);
+}
+
+// Row scan — outer index fixed, inner index varies.
+proc print_row(r: int) {
+    var j: int = 0;
+    while j < 4 loop {
+        print_int(m[r][j]);
+        putchar(32);
+        j = j + 1;
+    }
+    putchar(10);
+}
+
+{
+    fill();
+    print_diag();        // 0 11 22 33
+    print_row(2);        // 20 21 22 23
+}

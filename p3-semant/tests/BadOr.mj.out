@@ -1,0 +1,5 @@
+BEGIN BadOr
+BEGIN BadOr.0
+BadOr.0.v:bool
+END BadOr.0
+END BadOr

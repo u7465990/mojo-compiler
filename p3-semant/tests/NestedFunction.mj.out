@@ -1,0 +1,13 @@
+BEGIN NestedFunction
+NestedFunction.putchar:(VALUE c:int):int
+BEGIN NestedFunction.1
+NestedFunction.1.i:int
+NestedFunction.1.foo:():int
+BEGIN NestedFunction.1.foo
+END NestedFunction.1.foo
+BEGIN NestedFunction.1.foo
+END NestedFunction.1.foo
+BEGIN NestedFunction.1.foo
+END NestedFunction.1.foo
+END NestedFunction.1
+END NestedFunction

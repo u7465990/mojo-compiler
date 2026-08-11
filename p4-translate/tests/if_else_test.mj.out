@@ -1,0 +1,68 @@
+	.text
+if_else_test:
+MOVE(
+ TEMP if_else_test.1.x,
+ CONST 0),
+MOVE(
+ TEMP if_else_test.1.x,
+ CONST 5),
+BGT(
+ TEMP if_else_test.1.x,
+ CONST 3,
+ L.0, L.1),
+LABEL L.0,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 89)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+JUMP(
+ NAME L.2),
+LABEL L.1,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 78)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.2,
+BLT(
+ TEMP if_else_test.1.x,
+ CONST 3,
+ L.3, L.4),
+LABEL L.3,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 89)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+JUMP(
+ NAME L.5),
+LABEL L.4,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 78)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.5
+
+

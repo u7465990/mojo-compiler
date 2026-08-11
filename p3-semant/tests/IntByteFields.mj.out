@@ -1,0 +1,9 @@
+BEGIN IntByteFields
+IntByteFields.Rec=Root object {
+0: x:int
+4: y:byte
+5: z:byte
+8: i:char
+12: b:int
+}
+END IntByteFields

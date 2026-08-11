@@ -1,0 +1,23 @@
+proc putchar(c: char);
+
+proc fill(var b: [] byte; n: int) {
+  var i: int;
+  i = 0;
+  while i < n loop {
+    b[i] = Val(i * 10, byte);
+    i = i + 1;
+  }
+}
+
+{
+  var b: ^ [] byte;
+  var i: int;
+  b = New(^ [] byte, 4);
+  fill(b^, 4);
+  i = 0;
+  while i < 4 loop {
+    putchar(Val(Ord(b^[i]) / 10 + 48, char));
+    putchar('\n');
+    i = i + 1;
+  }
+}

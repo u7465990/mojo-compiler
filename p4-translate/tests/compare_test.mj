@@ -1,0 +1,11 @@
+proc putchar(c: char);
+{
+  var x: int;
+  x = 5;
+  if x == 5 then { putchar('A'); putchar('\n'); }
+  if x != 4 then { putchar('B'); putchar('\n'); }
+  if x >= 5 then { putchar('C'); putchar('\n'); }
+  if x <= 5 then { putchar('D'); putchar('\n'); }
+  if x > 4  then { putchar('E'); putchar('\n'); }
+  if x < 6  then { putchar('F'); putchar('\n'); }
+}

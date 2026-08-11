@@ -1,0 +1,3 @@
+BEGIN ProcedureReturnOpenArray
+ProcedureReturnOpenArray.f:():[]int
+END ProcedureReturnOpenArray

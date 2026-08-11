@@ -1,0 +1,207 @@
+	.text
+short_circuit_test:
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+BEQ(
+ CONST 1,
+ CONST 2,
+ L.2, L.1),
+LABEL L.2,
+BEQ(
+ CALL(
+  NAME short_circuit_test.1.bump,
+  TEMP %rbp),
+ CONST 0,
+ L.1, L.0),
+LABEL L.0,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 88)),
+LABEL L.1,
+BEQ(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0,
+ L.3, L.4),
+LABEL L.3,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 65)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.4,
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+BEQ(
+ CONST 1,
+ CONST 1,
+ L.7, L.6),
+LABEL L.7,
+BEQ(
+ CALL(
+  NAME short_circuit_test.1.bump,
+  TEMP %rbp),
+ CONST 0,
+ L.6, L.5),
+LABEL L.5,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 66)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.6,
+BEQ(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 1,
+ L.8, L.9),
+LABEL L.8,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 67)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.9,
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+BEQ(
+ CONST 1,
+ CONST 1,
+ L.10, L.12),
+LABEL L.12,
+BEQ(
+ CALL(
+  NAME short_circuit_test.1.bump,
+  TEMP %rbp),
+ CONST 0,
+ L.11, L.10),
+LABEL L.10,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 68)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.11,
+BEQ(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0,
+ L.13, L.14),
+LABEL L.13,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 69)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.14,
+MOVE(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 0),
+BEQ(
+ CONST 1,
+ CONST 2,
+ L.15, L.17),
+LABEL L.17,
+BEQ(
+ CALL(
+  NAME short_circuit_test.1.bump,
+  TEMP %rbp),
+ CONST 0,
+ L.16, L.15),
+LABEL L.15,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 70)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.16,
+BEQ(
+ MEM(
+  TEMP %rbp, 
+  CONST -8, 8, true, false),
+ CONST 1,
+ L.18, L.19),
+LABEL L.18,
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 71)),
+EXP(
+ CALL(
+  NAME putchar,
+  CONST 0,
+  CONST 10)),
+LABEL L.19
+
+
+	.text
+short_circuit_test.1.bump:
+MOVE(
+ MEM(
+  TEMP _link, 
+  CONST -8, 8, true, false),
+ ADD(
+  MEM(
+   TEMP _link, 
+   CONST -8, 8, true, false),
+  CONST 1)),
+MOVE(
+ TEMP %rax,
+ CONST 1),
+JUMP(
+ NAME L.20),
+LABEL L.20
+
+

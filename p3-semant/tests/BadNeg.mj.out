@@ -1,0 +1,5 @@
+BEGIN BadNeg
+BEGIN BadNeg.0
+BadNeg.0.v:bool
+END BadNeg.0
+END BadNeg

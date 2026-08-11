@@ -1,0 +1,14 @@
+proc putchar(c: char);
+{
+  var x: int;
+  x = -5;
+  if x < 0 then {
+    putchar('N');
+    putchar('\n');
+  }
+  x = -x;
+  if x > 0 then {
+    putchar('P');
+    putchar('\n');
+  }
+}

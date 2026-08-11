@@ -1,0 +1,14 @@
+BEGIN Override4
+Override4.FooA:(VALUE a:A; VALUE x:A)
+Override4.FooB:(VALUE b:B; VALUE x:A)
+Override4.FooC:(VALUE c:C; VALUE x:A)
+Override4.A=Root object {
+0: foo:(VALUE x:A)=Override4.FooA:(VALUE a:A; VALUE x:A)
+}
+Override4.B=A object {
+0: foo:(VALUE x:A)=Override4.FooB:(VALUE b:B; VALUE x:A)
+}
+Override4.C=B object {
+0: foo:(VALUE x:A)=Override4.FooC:(VALUE c:C; VALUE x:A)
+}
+END Override4

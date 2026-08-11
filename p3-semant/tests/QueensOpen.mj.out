@@ -1,0 +1,42 @@
+BEGIN QueensOpen
+QueensOpen.putchar:(VALUE i:int):int
+QueensOpen.N:int=8
+QueensOpen.RowCol=ref []int
+QueensOpen.Diag=ref []int
+QueensOpen.Queens=Root object {
+0: row:RowCol
+4: col:RowCol
+8: diag1:Diag
+12: diag2:Diag
+0: init:():Queens=QueensOpen.Init:(VALUE self:Queens):Queens
+4: solve:(VALUE c:int)=QueensOpen.Solve:(VALUE self:Queens; VALUE c:int)
+}
+QueensOpen.Init:(VALUE self:Queens):Queens
+QueensOpen.Solve:(VALUE self:Queens; VALUE c:int)
+QueensOpen.Print:(VALUE self:Queens)
+BEGIN QueensOpen.Init
+QueensOpen.Init.self:Queens
+END QueensOpen.Init
+BEGIN QueensOpen.Solve
+QueensOpen.Solve.self:Queens
+QueensOpen.Solve.c:int
+BEGIN QueensOpen.Solve.0
+END QueensOpen.Solve.0
+BEGIN QueensOpen.Solve.1
+BEGIN QueensOpen.Solve.1.0
+QueensOpen.Solve.1.0.r:int
+END QueensOpen.Solve.1.0
+END QueensOpen.Solve.1
+END QueensOpen.Solve
+BEGIN QueensOpen.Print
+QueensOpen.Print.self:Queens
+BEGIN QueensOpen.Print.0
+QueensOpen.Print.0.i:int
+BEGIN QueensOpen.Print.0.0
+QueensOpen.Print.0.0.j:int
+END QueensOpen.Print.0.0
+END QueensOpen.Print.0
+END QueensOpen.Print
+BEGIN QueensOpen.13
+END QueensOpen.13
+END QueensOpen

@@ -1,0 +1,6 @@
+BEGIN ProcVar
+BEGIN ProcVar.0
+ProcVar.0.p:(VALUE x:int):int
+ProcVar.0.P:(VALUE x:int):int
+END ProcVar.0
+END ProcVar

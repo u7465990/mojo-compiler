@@ -1,0 +1,12 @@
+BEGIN ProcConst
+ProcConst.foo:()=ProcConst.Foo:()
+ProcConst.Foo:()
+BEGIN ProcConst.Foo
+END ProcConst.Foo
+BEGIN ProcConst.2
+ProcConst.2.bar:()=ProcConst.2.Bar:()
+ProcConst.2.Bar:()
+BEGIN ProcConst.2.Bar
+END ProcConst.2.Bar
+END ProcConst.2
+END ProcConst
